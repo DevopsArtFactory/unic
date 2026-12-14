@@ -15,11 +15,30 @@ proof of adoption or a performance benchmark.
 - Run the shipped offline task now with `unic demo` from a build containing
   [#383](https://github.com/DevopsArtFactory/unic/issues/383). It covers rollout
   state and service events, not logs, target health, or recent changes.
-- Run connected investigation and export/sharing tasks only after
-  [#385](https://github.com/DevopsArtFactory/unic/issues/385) and
-  [#386](https://github.com/DevopsArtFactory/unic/issues/386) ship and the moderator
-  verifies a synthetic reproduction path for them. Until then, record those
-  tasks as **not run: feature prerequisite**, not participant failures.
+- Connected investigation [#385](https://github.com/DevopsArtFactory/unic/issues/385)
+  and Markdown handoff [#386](https://github.com/DevopsArtFactory/unic/issues/386)
+  are available in the live ECS browser. Neither the video nor `unic demo`
+  provides an interactive connected environment. Run this optional task in a
+  separate session only after the moderator completes the rehearsal below.
+  Otherwise record **not run** with the reason and exclude it from participant
+  failures.
+
+### Connected rehearsal (moderator only)
+
+1. Prepare an approved, isolated AWS test account with a read-only profile
+   and a recent failed synthetic checkout deployment. Verify the account,
+   region and [required permissions](../README.md#open-the-rollout). Use a
+   preconfigured session so participants never supply credentials.
+2. Open the service rollout and press `i`. Record which evidence supports the
+   failure, which checks are unavailable and how to reset the scenario between
+   sessions. Recheck before each session because stopped tasks expire and the
+   CloudTrail lookup covers only six hours. Skip the task if the failure can
+   no longer be verified or any real customer data is visible.
+3. Once collection finishes, press `m` and check the default Markdown preview.
+   Leave identifiers off. Verify that the preview omits raw events, logs and
+   resource names. No copy, save or delivery is needed to complete the task.
+
+### Session setup
 
 Before each session, record the build version/commit, OS, terminal dimensions,
 and protocol revision. Dry-run `unic demo` at the participant's terminal size;
@@ -40,9 +59,11 @@ A human study owner recruits participants through approved channels and keeps
 contact details separate from observations. This document authorizes no contact
 or publication. Before starting, explain:
 
-> We are testing the tool, not you. This uses a synthetic AWS incident and needs
-> no AWS credentials or production access. Participation is optional; you can
-> skip a task or stop at any time. May we keep anonymized task timings and notes?
+> We are testing the tool, not you. The offline task uses a synthetic incident.
+> The optional connected session uses a prepared AWS test account with
+> read-only access. You need no personal credentials or production access.
+> Participation is optional. You can skip a task or stop at any time.
+> May we keep anonymized task timings and notes?
 > May we contact you once next week about repeat use and sharing?
 > May we publish anonymized study findings in the #389 synthesis and community
 > write-up?
@@ -76,15 +97,14 @@ keep raw notes and contact information out of the public repository/issues.
    is presented; record command discovery and evidence discovery separately.
    If blocked, first ask “What would you try next?”, then offer help if requested
    or at the time limit. Record every moderator hint and the time it was given.
-4. **Connected flow and summary, gated.** Once the prerequisites above ship,
-   prepare an isolated synthetic scenario matching this incident and pin exact
-   navigation, expected evidence, permissions, unavailable checks, and reset
-   steps to the tested build. Ask the participant to follow related evidence and
-   prepare a sanitized summary for a teammate using #386. Record missing
-   associations and partial results explicitly. Do not substitute production
-   access or portray unshipped steps as available. Before sharing, verify the
-   artifact contains only the agreed synthetic fields; sharing remains optional
-   and requires the participant and recipient's consent.
+4. **Optional connected session.** Start at the context picker. Ask: “Confirm
+   the test account and region, investigate the failed checkout deployment,
+   and show what you would hand to a teammate without exposing identifiers.”
+   Record the evidence found, any missing associations or partial results, and
+   whether the participant reached the sanitized preview. Score sharing
+   separately. Before any optional transfer, obtain both parties' consent and
+   [review the handoff](investigation-recipes.md#continue-from-a-generated-summary)
+   for agreed synthetic fields only.
 5. **Debrief, up to 5 minutes.** Ask what was useful, confusing, or missing;
    when they would use it again; and how the experience compares with their
    usual workflow. Separate observed behavior from stated intent. Ask whether
